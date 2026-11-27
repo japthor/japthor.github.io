@@ -76,9 +76,9 @@
 	spyUpdate();
 
 	/* reveal cards and jobs once as they enter; stagger within a row */
-	if ("IntersectionObserver" in window && !reduceMotion) {
+	if ("IntersectionObserver" in window) {  // with reduced motion the CSS keeps the fade and drops the movement
 		document.documentElement.classList.add("js-reveal");
-		document.querySelectorAll(".cards [data-reveal]").forEach(function (el, i) { el.style.transitionDelay = ((i % 4) * 60) + "ms"; });
+		if (!reduceMotion) document.querySelectorAll(".cards [data-reveal]").forEach(function (el, i) { el.style.transitionDelay = ((i % 4) * 60) + "ms"; });
 		var revealer = new IntersectionObserver(function (entries) {
 			entries.forEach(function (entry) {
 				if (!entry.isIntersecting) return;
@@ -128,6 +128,7 @@
 		if (!dlg || typeof dlg.showModal !== "function") return;
 		lastTrigger = trigger || document.querySelector('[data-open="' + id + '"]');
 		dlg.showModal();  // modals open from the centre of the screen
+		try { history.replaceState(null, "", "#" + id.slice(4)); } catch (e) {}  // shareable link to this project
 		document.body.style.overflow = "hidden";
 	}
 	function closeDialog(dlg) {
@@ -168,9 +169,14 @@
 		dlg.addEventListener("close", function () {
 			if (document.querySelector("dialog.dlg[open]")) return;  // stepping to another project
 			document.body.style.overflow = "";
+			try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
 			if (lastTrigger) lastTrigger.focus({ preventScroll: true });
 		});
 	});
+	/* a link such as portfolio.html#monopoly-go opens that project */
+	function openFromHash() { var id = "dlg-" + location.hash.slice(1); if (location.hash.length > 1 && document.getElementById(id) && !document.querySelector("dialog.dlg[open]")) openDialog(id); }
+	openFromHash();
+	window.addEventListener("hashchange", openFromHash);
 	/* contact: local time in Seville */
 	var clock = document.querySelector(".local-time");
 	if (clock && window.Intl && Intl.DateTimeFormat) {
