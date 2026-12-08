@@ -2,11 +2,11 @@
 
 **[japthor.github.io/portfolio.html](https://japthor.github.io/portfolio.html)**
 
-Personal portfolio of Javier Pastor Serrano, programmer with 6+ years building interactive experiences, currently working on Monopoly GO! at Scopely.
+Personal portfolio of Javier Pastor Serrano, programmer with 6+ years building interactive experiences.
 
 ## What's inside
 
-- **Work**: 14 projects across Scopely, Voodoo, Kwalee and Super Mega Team, each with its own dialog (screenshot, highlights, store and video links). Every project has a shareable link, for example [#monopoly-go](https://japthor.github.io/portfolio.html#monopoly-go).
+- **Work**: projects, each with its own dialog (screenshot, highlights, store and video links) and a shareable link.
 - **Experience and Education**: a timeline that lights up as you scroll.
 - **About**: skills grouped by area.
 - **Contact**: email, phone on request, LinkedIn and references.
@@ -37,4 +37,4 @@ index.html       redirects to portfolio.html
 
 ## Credits
 
-[Archivo](https://fonts.google.com/specimen/Archivo) font (SIL Open Font License) · [Phosphor](https://phosphoricons.com) icons (MIT). Game artwork and company logos belong to their owners.
+[Archivo](https://fonts.google.com/specimen/Archivo) font (SIL Open Font License) · [Phosphor](https://phosphoricons.com) icons (MIT). Project artwork and logos belong to their owners.
