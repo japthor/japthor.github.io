@@ -56,6 +56,9 @@
 	}
 	toggle.addEventListener("click", function () { setMenu(toggle.getAttribute("aria-expanded") !== "true"); });
 	nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+	document.addEventListener("click", function (e) {  // tapping anywhere outside the open menu closes it
+		if (nav.classList.contains("is-open") && !nav.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
+	});
 	document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); toggle.focus(); } });
 
 	/* highlight the section in view */
@@ -166,6 +169,13 @@
 			if (e.target === dlg || e.target.closest("[data-close]")) closeDialog(dlg);  // backdrop click or close button
 		});
 		dlg.addEventListener("cancel", function (e) { e.preventDefault(); closeDialog(dlg); });  // Esc, animated
+		dlg.addEventListener("keydown", function (e) {  // left / right arrow keys step between projects
+			if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || e.altKey || e.ctrlKey || e.metaKey) return;
+			var steps = dlg.querySelectorAll("[data-step]");
+			if (steps.length !== 2) return;
+			e.preventDefault();
+			steps[e.key === "ArrowRight" ? 1 : 0].click();
+		});
 		dlg.addEventListener("close", function () {
 			if (document.querySelector("dialog.dlg[open]")) return;  // stepping to another project
 			document.body.style.overflow = "";
@@ -177,6 +187,8 @@
 	function openFromHash() { var id = "dlg-" + location.hash.slice(1); if (location.hash.length > 1 && document.getElementById(id) && !document.querySelector("dialog.dlg[open]")) openDialog(id); }
 	openFromHash();
 	window.addEventListener("hashchange", openFromHash);
+	/* footer: current year, so the copyright never goes stale between rebuilds */
+	document.querySelectorAll(".year").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 	/* contact: local time in Seville */
 	var clock = document.querySelector(".local-time");
 	if (clock && window.Intl && Intl.DateTimeFormat) {
