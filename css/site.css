@@ -112,8 +112,9 @@ section[id] { scroll-margin-top: 72px; }
 @media (max-width: 980px) { .hero-copy { max-width: 500px; } }  /* one-column layouts: the name never gets bigger than on desktop */
 /* .hero-fit is as wide as the name: the text, buttons and "Worked at" row below take that width (contain keeps them from widening it),
    so they all end where "Serrano" ends. On phones the name is sized to fill the column: --name-em is its width in em on one line,
-   --role-em the same for the red subtitle. Re-measure both with tools/check-hero.js if the font or the wording changes. */
-.hero-copy { --name-em: 12.9; --role-em: 18.2; }
+   --role-em the same for the red subtitle, --logos-em the "Worked at" row. tools/check-hero.js measures all three: re-run it
+   if the font, the name, the subtitle or the companies change. */
+.hero-copy { --name-em: 12.9; --role-em: 18.2; --logos-em: 28; }
 .hero-fit { width: fit-content; max-width: 100%; }
 .hero-lede, .hero-ctas, .hero-logos { contain: inline-size; }
 .hero-title { font-stretch: 125%; font-weight: 800; font-size: min(3.4rem, 7.2cqw); white-space: nowrap; line-height: 1.04; letter-spacing: -0.025em; margin-bottom: 12px; }
@@ -149,16 +150,17 @@ section[id] { scroll-margin-top: 72px; }
 /* "Worked at": hairline + small label, then icon + name like Experience; links turn the icon red. Logo sizes: --s from build.py */
 .hero-logos { margin-top: 40px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
 .hero-logos p { margin: 0 0 14px; color: rgba(255, 255, 255, 0.45); font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-.hero-logos ul { display: flex; justify-content: space-between; gap: 12px 20px; }
-.hero-logos li { display: flex; align-items: center; gap: 8px; color: rgba(255, 255, 255, 0.66); font-size: min(.9rem, 2.95cqw); font-weight: 600; line-height: 1; white-space: nowrap; transition: color 200ms ease; }
+/* the logos row is --logos-em wide at its tightest (names, icons and gaps all in em), so this font size makes it fit the name */
+.hero-logos ul { display: flex; justify-content: space-between; gap: .6em; font-size: min(.9rem, calc(min(3.4rem, 7.2cqw) * var(--name-em) / var(--logos-em))); }
+.hero-logos li { display: flex; align-items: center; gap: .5em; color: rgba(255, 255, 255, 0.66); font-weight: 600; line-height: 1; white-space: nowrap; transition: color 200ms ease; }
 .hero-logos a { display: flex; align-items: center; gap: inherit; color: inherit; text-decoration: none; border-radius: 4px; }
 .hero-logos .hl-ico { display: block; flex: none; width: 1.3em; height: 1.2em; transition: color 200ms ease; }
 .hero-logos .hl-ico svg { display: block; width: 100%; height: 100%; transform: scale(var(--s, 1)); }
 .hero-logos a:focus-visible { color: #fff; }
 .hero-logos a:focus-visible .hl-ico { color: var(--red-hot); }
 @media (hover: hover) and (pointer: fine) { .hero-logos a:hover { color: #fff; } .hero-logos a:hover .hl-ico { color: var(--red-hot); } }
-@media (max-width: 560px) { .hero-logos { margin-top: 32px; } .hero-logos ul { gap: 8px; } .hero-logos li { gap: 5px; font-size: 3.52cqw; } }
-@media (max-width: 359px) { .hero-logos .hl-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .hero-logos li { font-size: 22px; } }  /* icons only */
+@media (max-width: 560px) { .hero-logos { margin-top: 32px; } .hero-logos ul { font-size: calc(100cqw / var(--logos-em)); } }
+@media (max-width: 359px) { .hero-logos .hl-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .hero-logos ul { font-size: 22px; } }  /* icons only */
 
 /* collage of project art */
 .hero-collage { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; transform: rotate(-4deg); width: 100%; max-width: 560px; margin-inline: auto; }
