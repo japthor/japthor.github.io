@@ -109,7 +109,12 @@ section[id] { scroll-margin-top: 72px; }
 @media (max-width: 560px) { .hero-inner { grid-template-columns: 1fr; gap: 80px; padding-top: 112px; } }
 .hero-copy { container-type: inline-size; }
 @media (max-width: 980px) { .hero-copy { max-width: 500px; } }  /* one-column layouts: the name never gets bigger than on desktop */
-/* the title is 12.9em wide on one line: on phones it fills the column, and the buttons and the "Worked at" row end where it ends */
+/* .hero-fit is as wide as the name: the text, buttons and "Worked at" row below take that width (contain keeps them from widening it),
+   so they all end where "Serrano" ends. On phones the name is sized to fill the column: --name-em is its width in em on one line,
+   --role-em the same for the red subtitle. Re-measure both with tools/check-hero.js if the font or the wording changes. */
+.hero-copy { --name-em: 12.9; --role-em: 18.2; }
+.hero-fit { width: fit-content; max-width: 100%; }
+.hero-lede, .hero-ctas, .hero-logos { contain: inline-size; }
 .hero-title { font-stretch: 125%; font-weight: 800; font-size: min(3.4rem, 7.2cqw); white-space: nowrap; line-height: 1.04; letter-spacing: -0.025em; margin-bottom: 12px; }
 .word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
 .word-in { display: inline-block; animation: word-up 800ms var(--ease-out) both; animation-delay: calc(var(--i) * 100ms + 100ms); }
@@ -118,18 +123,17 @@ section[id] { scroll-margin-top: 72px; }
 .hero-role .amp { font-weight: 700; }
 .hero-role .role-sep { opacity: .6; margin: 0 .15em; }
 @media (max-width: 980px) { .hero-role { font-stretch: 100%; font-size: 5cqw; } }
-.hero-lede { max-width: 92.7cqw; text-wrap: pretty; color: rgba(255, 255, 255, 0.72); font-size: 1.1rem; line-height: 1.6; margin-bottom: 36px; }
+.hero-lede { text-wrap: pretty; color: rgba(255, 255, 255, 0.72); font-size: 1.1rem; line-height: 1.6; margin-bottom: 36px; }
 @media (max-width: 860px) { .hero-lede { text-wrap: wrap; } }
 @media (max-width: 560px) {
-	.hero-title { font-size: calc(100cqw / 12.9); }
-	.hero-role { font-size: calc(100cqw / 18.2); }
-	.hero-lede { max-width: none; }
+	.hero-title { font-size: calc(100cqw / var(--name-em)); }
+	.hero-role { font-size: calc(100cqw / var(--role-em)); }
 }
 [data-hero] { animation: rise 700ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 /* buttons: three equal columns; Download CV is the main action and steps back while another one is hovered, as in Contact */
-.hero-ctas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: max(calc(min(3.4rem, 7.2cqw) * 12.9), 280px); }
+.hero-ctas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .hero-ctas .btn { justify-content: center; padding-inline: 8px; }
 .hero-ctas .hero-cv { border: 1.5px solid var(--red); }
 .hero-ctas:has(.btn:not(.hero-cv):focus-visible) .hero-cv { background: transparent; border-color: currentColor; }
@@ -138,14 +142,14 @@ section[id] { scroll-margin-top: 72px; }
 	.hero-ctas:has(.btn:not(.hero-cv):hover) .hero-cv { background: transparent; border-color: currentColor; }
 }
 @media (min-width: 981px) and (max-width: 1160px) { .hero-ctas { gap: 10px; } }
-@media (max-width: 560px) { .hero-ctas { gap: 8px; max-width: none; } .hero-ctas .btn { font-size: .9rem; } }
+@media (max-width: 560px) { .hero-ctas { gap: 8px; } .hero-ctas .btn { font-size: .9rem; } }
 @media (max-width: 359px) { .hero-ctas { grid-template-columns: 1fr; } }
 
 /* "Worked at": hairline + small label, then icon + name like Experience; links turn the icon red */
-.hero-logos { max-width: max(calc(min(3.4rem, 7.2cqw) * 12.9), 280px); margin-top: 40px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.hero-logos { margin-top: 40px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
 .hero-logos p { margin: 0 0 14px; color: rgba(255, 255, 255, 0.45); font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .hero-logos ul { display: flex; justify-content: space-between; gap: 12px 20px; }
-.hero-logos li { display: flex; align-items: center; gap: 8px; color: rgba(255, 255, 255, 0.66); font-size: min(.9rem, 3cqw); font-weight: 600; line-height: 1; white-space: nowrap; transition: color 200ms ease; }
+.hero-logos li { display: flex; align-items: center; gap: 8px; color: rgba(255, 255, 255, 0.66); font-size: min(.9rem, 2.95cqw); font-weight: 600; line-height: 1; white-space: nowrap; transition: color 200ms ease; }
 .hero-logos a { display: flex; align-items: center; gap: inherit; color: inherit; text-decoration: none; border-radius: 4px; }
 .hero-logos .hl-ico { display: block; flex: none; width: 1.3em; height: 1.2em; transition: color 200ms ease; }
 .hero-logos .hl-ico svg { display: block; width: 100%; height: 100%; transform: scale(var(--s, 1)); }
@@ -156,7 +160,7 @@ section[id] { scroll-margin-top: 72px; }
 .hero-logos a:focus-visible { color: #fff; }
 .hero-logos a:focus-visible .hl-ico { color: var(--red-hot); }
 @media (hover: hover) and (pointer: fine) { .hero-logos a:hover { color: #fff; } .hero-logos a:hover .hl-ico { color: var(--red-hot); } }
-@media (max-width: 560px) { .hero-logos { max-width: none; margin-top: 32px; } .hero-logos ul { gap: 8px; } .hero-logos li { gap: 5px; font-size: 3.52cqw; } }
+@media (max-width: 560px) { .hero-logos { margin-top: 32px; } .hero-logos ul { gap: 8px; } .hero-logos li { gap: 5px; font-size: 3.52cqw; } }
 @media (max-width: 359px) { .hero-logos .hl-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .hero-logos li { font-size: 22px; } }  /* icons only */
 
 /* collage of project art */
